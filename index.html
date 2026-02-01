@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Proposal 💖</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(to right, #ffb6c1, #ffe4e1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Comic Sans MS", Arial, sans-serif;
+    overflow: hidden;
+  }
+
+  #videoBg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    min-width: 100%;
+    min-height: 100%;
+    object-fit: cover;
+    display: none;
+    z-index: -1;
+  }
+
+  .card {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    width: 360px;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+    position: relative;
+  }
+
+  h1 {
+    color: #ff4d6d;
+  }
+
+  button {
+    padding: 12px 25px;
+    border-radius: 20px;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 10px;
+  }
+
+  .yes {
+    background-color: #ff4d6d;
+    color: white;
+  }
+
+  .no {
+    background-color: #ccc;
+    position: absolute;
+  }
+</style>
+</head>
+
+<body>
+
+<video id="videoBg" loop>
+  <source src="celebration.mp4" type="video/mp4">
+</video>
+
+<div class="card" id="card">
+  <h1>Dear Bea 🐱💖</h1>
+
+  <p>
+    From Yuri, with love and maximum courage 😌
+  </p>
+
+  <p>
+    You are officially known as the:
+    <br><br>
+    🐱 <b>Sleepy Engineer Cat</b><br>
+    🥤 who survives on Coke<br>
+    🏗️ builds bridges in her dreams<br>
+    😴 and naps like a champion
+  </p>
+
+  <p>
+    I ran all the engineering calculations and the result is clear:
+  </p>
+
+  <h2>Will you be my Valentine? 💘</h2>
+
+  <button class="yes" onclick="yesClicked()">Yes 🥰</button>
+  <button class="no" id="noBtn">No 😼</button>
+
+  <p>(The No button is afraid of love and runs away)</p>
+</div>
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+  const card = document.getElementById("card");
+
+  noBtn.addEventListener("mouseover", moveButton);
+
+  function moveButton() {
+    const cardRect = card.getBoundingClientRect();
+
+    const x = Math.random() * (cardRect.width - 100);
+    const y = Math.random() * (cardRect.height - 50);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  }
+
+  function yesClicked() {
+    const video = document.getElementById("videoBg");
+    video.style.display = "block";
+    video.play();
+
+    card.innerHTML = `
+      <h1>🎉 SHE SAID YES 🎉</h1>
+      <p>Congratulations Yuri 😎</p>
+      <p>
+        The Sleepy Engineer Cat has accepted your proposal 🐱💖
+      </p>
+      <p>
+        Unlocking:
+        <br>🥤 Unlimited Coke dates
+        <br>😂 Endless laughs
+        <br>❤️ One very happy couple
+      </p>
+      <h2>Happy Valentine’s Day, Bea 🌹</h2>
+    `;
+  }
+</script>
+
+</body>
+</html>
